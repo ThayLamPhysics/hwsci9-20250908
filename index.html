@@ -1,0 +1,490 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Bài Tập Hóa Học Lớp 9 - Kim Loại</title>
+    
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    
+    <!-- MathJax Configuration -->
+    <script>
+        MathJax = {
+          tex: {
+            inlineMath: [['$', '$'], ['\\(', '\\)']]
+          },
+          svg: {
+            fontCache: 'global'
+          },
+          options: {
+            renderActions: {
+                addMenu: [], // Tắt menu chuột phải của MathJax
+            }
+          }
+        };
+    </script>
+    <script id="MathJax-script" async src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-chtml.js"></script>
+
+    <!-- Google Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Quicksand:wght@400;500;600;700&family=Playfair+Display:wght@700&display=swap" rel="stylesheet">
+
+    <!-- Custom Styles -->
+    <style>
+        body {
+            font-family: 'Quicksand', sans-serif;
+            background-color: #F3F4FD; /* Very Peri light shade */
+        }
+        .gradient-bg {
+            background: linear-gradient(135deg, #8A8BCC, #6667AB); /* Lighter Peri to Very Peri */
+        }
+        .gradient-text {
+            color: #FDE047; /* Yellow-300 */
+            text-shadow: 0 2px 5px rgba(0,0,0,0.4);
+        }
+        .font-display {
+            font-family: 'Playfair Display', serif;
+        }
+        .btn-splash {
+            background-color: rgba(102, 103, 171, 0.7); /* Semi-transparent Very Peri */
+            border: 1px solid rgba(255, 255, 255, 0.3);
+            transition: all 0.3s ease;
+        }
+        .btn-splash:hover {
+            background-color: rgba(102, 103, 171, 0.9);
+            transform: scale(1.05);
+            box-shadow: 0 0 15px rgba(255, 255, 255, 0.2);
+        }
+        .btn-primary {
+            background: linear-gradient(to right, #8A8BCC, #6667AB); /* Lighter Peri to Very Peri */
+            transition: all 0.3s ease;
+        }
+        .btn-primary:hover {
+            transform: scale(1.05);
+            box-shadow: 0 10px 20px -10px rgba(102, 103, 171, 0.6);
+        }
+        .btn-secondary {
+            background-color: #6667AB; /* Very Peri */
+            transition: all 0.3s ease;
+        }
+        .btn-secondary:hover {
+            background-color: #505187; /* Darker Peri */
+            box-shadow: 0 4px 12px -4px rgba(0,0,0,0.2);
+        }
+        .tab-btn {
+            transition: all 0.3s ease;
+            border-bottom: 4px solid transparent;
+        }
+        .tab-btn.active {
+            border-bottom-color: #6667AB; /* Very Peri */
+            color: #41426e; /* Darkest Peri */
+        }
+        .content-card {
+            background-color: white;
+            border-radius: 12px;
+            box-shadow: 0 4px 6px rgba(0,0,0,0.05);
+            border: 1px solid #E0E1F0; /* Peri light border */
+        }
+        .simulation-container {
+            border: 2px dashed #C8C9E6; /* Peri dashed border */
+            background-color: #F3F4FD; /* Peri light bg */
+        }
+    </style>
+</head>
+<body class="text-gray-800">
+
+    <!-- Splash Screen -->
+    <div id="splash-screen" class="fixed inset-0 gradient-bg z-50 flex flex-col items-center justify-center text-white text-center p-4">
+        <div class="absolute top-5 right-5 z-20" id="ad-container">
+            <div class="relative bg-white rounded-lg shadow-lg p-2 max-w-xs">
+                <button id="close-ad" class="absolute -top-2 -right-2 bg-red-500 text-white rounded-full w-6 h-6 flex items-center justify-center font-bold text-sm">&times;</button>
+                <img src="https://i.imgur.com/HHBbLpf.png" alt="Quảng cáo" class="rounded-md">
+            </div>
+        </div>
+        <div class="bg-black bg-opacity-30 backdrop-blur-lg p-10 md:p-16 rounded-2xl shadow-2xl max-w-4xl mx-auto">
+            <h1 class="text-4xl md:text-6xl font-bold gradient-text mb-4 font-display">BTVN: HÓA-SINH</h1>
+            <p class="text-xl md:text-2xl mb-8 font-display">với Thầy Lâm</p>
+            <button id="start-btn" class="btn-splash text-white font-bold py-3 px-8 rounded-full text-lg shadow-lg">
+                Bắt đầu học
+            </button>
+        </div>
+    </div>
+
+    <!-- Main Content -->
+    <main id="main-content" class="hidden container mx-auto p-4 md:p-8">
+        <header class="text-center mb-8">
+            <h1 class="text-3xl md:text-4xl font-bold text-indigo-800">Bài tập về nhà HÓA-SINH</h1>
+            <p class="text-lg text-gray-600">Lớp 9 - Thầy Lâm</p>
+        </header>
+
+        <!-- Tabs Navigation -->
+        <div class="mb-6 border-b border-gray-200">
+            <nav class="flex flex-wrap -mb-px justify-center gap-x-2 md:gap-x-4" aria-label="Tabs">
+                <button class="tab-btn active text-lg font-semibold p-4" data-tab="intro">Giới thiệu</button>
+                <button class="tab-btn text-lg font-semibold p-4" data-tab="topic1">Tính chất chung</button>
+                <button class="tab-btn text-lg font-semibold p-4" data-tab="topic2">Dãy hoạt động</button>
+                <button class="tab-btn text-lg font-semibold p-4" data-tab="topic3">ADN (Sinh học 9)</button>
+                <button class="tab-btn text-lg font-semibold p-4" data-tab="test">Kiểm tra</button>
+            </nav>
+        </div>
+
+        <!-- Tab Content -->
+        <div>
+            <!-- Intro Tab -->
+            <div id="intro" class="tab-content">
+                <div class="content-card p-6 md:p-8 text-center">
+                    <h2 class="text-2xl font-bold text-indigo-700 mb-4">Lời chào từ Thầy Lâm</h2>
+                    <p class="text-lg leading-relaxed max-w-3xl mx-auto">
+                        Chào các em, những nhà hóa học trẻ! Cuộc sống cũng giống như một dãy hoạt động hóa học vậy, có những người mạnh mẽ, năng nổ luôn sẵn sàng cho đi (electron) để giúp đỡ người khác, tạo ra những mối liên kết mới tốt đẹp hơn. Nhưng cũng có những người trầm tính, chỉ nhận lại mà ít khi cho đi.
+                        <br><br>
+                        Giống như một cái cây cần bộ rễ vững chắc để vươn cao, kiến thức về kim loại chính là gốc rễ cho những khám phá hóa học vĩ đại sau này. Hãy cùng thầy vun trồng 'cái cây' kiến thức này, để hiểu được bản chất của sự cho và nhận trong thế giới hóa học diệu kỳ các em nhé!
+                    </p>
+                </div>
+            </div>
+
+            <!-- Topic 1 Tab -->
+            <div id="topic1" class="tab-content hidden">
+                 <div class="content-card p-6 md:p-8">
+                    <h2 class="text-2xl font-bold text-indigo-700 mb-4">Chủ đề 1: Tính chất hóa học chung của Kim loại</h2>
+                    <div class="grid grid-cols-1 lg:grid-cols-2 gap-8 items-center">
+                        <div>
+                            <h3 class="text-xl font-semibold mb-2 text-indigo-600">1. Tác dụng với phi kim (Oxi, Clo,...)</h3>
+                            <p class="mb-2">Hầu hết kim loại phản ứng với oxi ở nhiệt độ thường hoặc cao, tạo thành oxit. <br>Ví dụ: Sắt cháy trong oxi: $3Fe + 2O_2 \xrightarrow{t^\circ} Fe_3O_4$</p>
+                            <h3 class="text-xl font-semibold mb-2 text-indigo-600">2. Tác dụng với dung dịch Axit</h3>
+                            <p class="mb-2">Nhiều kim loại tác dụng với dung dịch axit (HCl, H₂SO₄ loãng) giải phóng khí hiđro. <br>Ví dụ: Kẽm trong axit clohiđric: $Zn + 2HCl \rightarrow ZnCl_2 + H_2 \uparrow$</p>
+                            <h3 class="text-xl font-semibold mb-2 text-indigo-600">3. Tác dụng với dung dịch Muối</h3>
+                            <p class="mb-2">Kim loại hoạt động hơn có thể đẩy kim loại yếu hơn ra khỏi dung dịch muối. <br>Ví dụ: Đồng đẩy Bạc ra khỏi muối nitrat: $Cu + 2AgNO_3 \rightarrow Cu(NO_3)_2 + 2Ag \downarrow$</p>
+                            <h3 class="text-xl font-semibold mb-2 text-indigo-600">4. Tác dụng với nước</h3>
+                            <p>Kim loại kiềm (Na, K,...) và một số kim loại kiềm thổ (Ca, Ba,...) tan trong nước ở nhiệt độ thường tạo dung dịch bazơ và giải phóng khí hiđro.<br>Ví dụ: Natri phản ứng với nước: $2Na + 2H_2O \rightarrow 2NaOH + H_2 \uparrow$</p>
+                        </div>
+                        <div class="simulation-container p-4 rounded-lg">
+                             <h3 class="text-lg font-semibold text-center mb-2 text-indigo-800">Mô phỏng: Kẽm (Zn) tác dụng với Axit (HCl)</h3>
+                             <div id="simulation1" class="w-full h-64 mx-auto"></div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Topic 2 Tab -->
+            <div id="topic2" class="tab-content hidden">
+                <div class="content-card p-6 md:p-8">
+                    <h2 class="text-2xl font-bold text-indigo-700 mb-4">Chủ đề 2: Dãy hoạt động hóa học</h2>
+                    <div class="grid grid-cols-1 lg:grid-cols-2 gap-8 items-center">
+                        <div>
+                             <h3 class="text-xl font-semibold mb-2 text-indigo-600">1. Dãy hoạt động hóa học</h3>
+                             <p class="font-mono text-center bg-yellow-100 p-2 rounded-md text-yellow-800 mb-4">K, Na, Ca, Mg, Al, Zn, Fe, Pb, (H), Cu, Ag, Au</p>
+                             <h3 class="text-xl font-semibold mb-2 text-indigo-600">2. Ý nghĩa</h3>
+                             <ul class="list-disc list-inside space-y-2">
+                                <li>Mức độ hoạt động của kim loại giảm dần từ trái sang phải.</li>
+                                <li>Kim loại đứng trước Mg phản ứng với nước ở nhiệt độ thường.</li>
+                                <li>Kim loại đứng trước (H) phản ứng với một số dung dịch axit (HCl, H₂SO₄ loãng) giải phóng H₂.</li>
+                                <li>Kim loại đứng trước (trừ K, Na, Ca,...) đẩy kim loại đứng sau ra khỏi dung dịch muối của nó.</li>
+                             </ul>
+                        </div>
+                        <div class="simulation-container p-4 rounded-lg">
+                            <h3 class="text-lg font-semibold text-center mb-2 text-indigo-800">Mô phỏng: Sắt (Fe) đẩy Đồng (Cu)</h3>
+                            <div id="simulation2" class="w-full h-64 mx-auto"></div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Topic 3 Tab -->
+            <div id="topic3" class="tab-content hidden">
+                 <div class="content-card p-6 md:p-8">
+                    <h2 class="text-2xl font-bold text-indigo-700 mb-4">Chủ đề 3: ADN (Axit đêôxiribônuclêic)</h2>
+                     <div class="grid grid-cols-1 lg:grid-cols-2 gap-8 items-center">
+                        <div>
+                            <h3 class="text-xl font-semibold mb-2 text-indigo-600">1. Cấu tạo hóa học</h3>
+                            <p class="mb-4">ADN là một đại phân tử hữu cơ được cấu tạo theo nguyên tắc đa phân, gồm nhiều đơn phân là nuclêôtit (kí hiệu A, T, G, X).<br>Mỗi nuclêôtit gồm 3 thành phần: một phân tử đường, một nhóm phôtphat, và một trong 4 loại bazơ nitơ (A, T, G, X).</p>
+                             <h3 class="text-xl font-semibold mb-2 text-indigo-600">2. Cấu trúc không gian</h3>
+                            <p class="mb-4">Phân tử ADN là một chuỗi xoắn kép gồm hai mạch đơn song song, xoắn đều quanh một trục. Các nuclêôtit giữa hai mạch liên kết với nhau theo nguyên tắc bổ sung: <strong>A</strong> liên kết với <strong>T</strong>, và <strong>G</strong> liên kết với <strong>X</strong>.</p>
+                             <h3 class="text-xl font-semibold mb-2 text-indigo-600">3. Chức năng</h3>
+                             <ul class="list-disc list-inside space-y-1">
+                                 <li><strong>Lưu trữ thông tin di truyền:</strong> Mang thông tin quy định cấu trúc của prôtêin.</li>
+                                 <li><strong>Truyền đạt thông tin di truyền:</strong> Thông qua quá trình nhân đôi và phân li tế bào.</li>
+                             </ul>
+                        </div>
+                         <div class="simulation-container p-4 rounded-lg">
+                             <h3 class="text-lg font-semibold text-center mb-2 text-indigo-800">Mô phỏng: Cấu trúc xoắn kép của ADN</h3>
+                             <div id="simulation3" class="w-full h-64 mx-auto"></div>
+                         </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Test Tab -->
+            <div id="test" class="tab-content hidden">
+                <div class="content-card p-2 md:p-4">
+                     <div class="w-full h-[70vh] rounded-lg overflow-hidden">
+                        <iframe class="w-full h-full border-0" src="https://hwsci-20250908.netlify.app/">
+                            Đang tải bài kiểm tra...
+                        </iframe>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </main>
+    
+<script>
+document.addEventListener('DOMContentLoaded', function () {
+    const startBtn = document.getElementById('start-btn');
+    const splashScreen = document.getElementById('splash-screen');
+    const mainContent = document.getElementById('main-content');
+    const adContainer = document.getElementById('ad-container');
+    const closeAdBtn = document.getElementById('close-ad');
+
+    // --- Splash Screen Logic ---
+    startBtn.addEventListener('click', () => {
+        splashScreen.style.transition = 'opacity 0.5s ease-out';
+        splashScreen.style.opacity = '0';
+        setTimeout(() => {
+            splashScreen.classList.add('hidden');
+            mainContent.classList.remove('hidden');
+            // Initialize first simulation
+            initSimulation1();
+        }, 500);
+    });
+
+    closeAdBtn.addEventListener('click', () => {
+        adContainer.style.display = 'none';
+    });
+    
+    // --- Tabs Logic ---
+    const tabButtons = document.querySelectorAll('.tab-btn');
+    const tabContents = document.querySelectorAll('.tab-content');
+
+    tabButtons.forEach(button => {
+        button.addEventListener('click', () => {
+            const tabId = button.dataset.tab;
+
+            // Update button styles
+            tabButtons.forEach(btn => btn.classList.remove('active'));
+            button.classList.add('active');
+
+            // Show/hide content
+            tabContents.forEach(content => {
+                if (content.id === tabId) {
+                    content.classList.remove('hidden');
+                    // Trigger simulation for the activated tab
+                    switch(tabId) {
+                        case 'topic1': initSimulation1(); break;
+                        case 'topic2': initSimulation2(); break;
+                        case 'topic3': initSimulation3(); break;
+                    }
+                } else {
+                    content.classList.add('hidden');
+                }
+            });
+        });
+    });
+
+    // --- SVG Simulations ---
+    const SVG_NS = "http://www.w3.org/2000/svg";
+    let activeAnimationId = null;
+
+    function createSVGElement(tag, attributes) {
+        const el = document.createElementNS(SVG_NS, tag);
+        for (const key in attributes) {
+            el.setAttribute(key, attributes[key]);
+        }
+        return el;
+    }
+
+    // Simulation 1: Zn + HCl
+    function initSimulation1() {
+        const container = document.getElementById('simulation1');
+        container.innerHTML = '';
+        if (activeAnimationId) cancelAnimationFrame(activeAnimationId);
+
+        const svg = createSVGElement('svg', { 'width': '100%', 'height': '100%', 'viewBox': '0 0 300 200' });
+        container.appendChild(svg);
+        
+        // Zn bar
+        svg.appendChild(createSVGElement('rect', { x: 130, y: 100, width: 40, height: 100, fill: '#94A3B8' }));
+        svg.appendChild(createSVGElement('text', { x: 150, y: 150, 'font-size': '16', fill: 'white', 'text-anchor': 'middle'  })).textContent = 'Zn';
+
+        const bubbles = [];
+        for (let i = 0; i < 20; i++) {
+            const bubble = createSVGElement('circle', {
+                cx: 130 + Math.random() * 40,
+                cy: 100 + Math.random() * 5,
+                r: Math.random() * 3 + 1,
+                fill: 'white',
+                stroke: '#475569'
+            });
+            svg.appendChild(bubble);
+            bubbles.push({
+                el: bubble,
+                x: 130 + Math.random() * 40,
+                y: 100,
+                speed: Math.random() * 0.5 + 0.2
+            });
+        }
+        
+        function animate() {
+            bubbles.forEach(b => {
+                b.y -= b.speed;
+                b.el.setAttribute('cy', b.y);
+                if (b.y < -10) {
+                    b.y = 100;
+                    b.x = 130 + Math.random() * 40;
+                    b.el.setAttribute('cx', b.x);
+                }
+            });
+            activeAnimationId = requestAnimationFrame(animate);
+        }
+        animate();
+    }
+
+    // Simulation 2: Fe + CuSO4
+    function initSimulation2() {
+        const container = document.getElementById('simulation2');
+        container.innerHTML = '';
+        if (activeAnimationId) cancelAnimationFrame(activeAnimationId);
+
+        const svg = createSVGElement('svg', { 'width': '100%', 'height': '100%', 'viewBox': '0 0 300 200' });
+        container.appendChild(svg);
+        
+        // Beaker and solution
+        const solution = createSVGElement('rect', { x: 50, y: 80, width: 200, height: 100, fill: '#38BDF8', rx: '5' });
+        svg.appendChild(solution);
+        svg.appendChild(createSVGElement('text', { x: 240, y: 100, 'font-size': '12', fill: '#0369A1' })).textContent = 'CuSO₄';
+
+        // Iron nail
+        svg.appendChild(createSVGElement('rect', { x: 140, y: 50, width: 20, height: 100, fill: '#A1A1AA', 'transform': 'rotate(-10, 150, 100)' }));
+
+        const cuParticles = [];
+        const feParticles = [];
+        for(let i = 0; i < 15; i++) {
+            let p = createSVGElement('circle', { cx: 50 + Math.random() * 200, cy: 80 + Math.random() * 100, r: 3, fill: '#EA580C' });
+            svg.appendChild(p);
+            cuParticles.push({el: p, deposited: false});
+
+            p = createSVGElement('circle', { cx: 140 + Math.random() * 20, cy: 80 + Math.random() * 70, r: 3, fill: '#52525B', 'opacity': 0 });
+            svg.appendChild(p);
+            feParticles.push({el: p, released: false, vx: (Math.random()-0.5)*0.5, vy: (Math.random()-0.5)*0.5, x: parseFloat(p.getAttribute('cx')), y: parseFloat(p.getAttribute('cy'))});
+        }
+        
+        let frame = 0;
+        function animate() {
+            frame++;
+            if (frame % 20 === 0) {
+                let cuToDeposit = cuParticles.find(p => !p.deposited);
+                if (cuToDeposit) {
+                    cuToDeposit.el.setAttribute('cx', 135 + Math.random() * 25);
+                    cuToDeposit.el.setAttribute('cy', 80 + Math.random() * 70);
+                    cuToDeposit.deposited = true;
+                }
+
+                let feToRelease = feParticles.find(p => !p.released);
+                if (feToRelease) {
+                    feToRelease.el.setAttribute('opacity', 1);
+                    feToRelease.released = true;
+                }
+            }
+
+            feParticles.forEach(p => {
+                if(p.released) {
+                    p.x += p.vx;
+                    p.y += p.vy;
+                    if (p.x < 50 || p.x > 250) p.vx *= -1;
+                    if (p.y < 80 || p.y > 180) p.vy *= -1;
+                    p.el.setAttribute('cx', p.x);
+                    p.el.setAttribute('cy', p.y);
+                }
+            });
+
+            // Slowly fade solution to light green
+            let progress = Math.min(frame / 600, 1);
+            let r = 56 - (56 - 134) * progress;
+            let g = 189 - (189 - 239) * progress;
+            let b = 248 - (248 - 172) * progress;
+            solution.setAttribute('fill', `rgb(${r},${g},${b})`);
+
+            activeAnimationId = requestAnimationFrame(animate);
+        }
+        animate();
+    }
+    
+    // Simulation 3: DNA Double Helix
+    function initSimulation3() {
+        const container = document.getElementById('simulation3');
+        container.innerHTML = '';
+        if (activeAnimationId) cancelAnimationFrame(activeAnimationId);
+
+        const svg = createSVGElement('svg', { 'width': '100%', 'height': '100%', 'viewBox': '0 0 300 200' });
+        container.appendChild(svg);
+
+        const centerX = 150;
+        const centerY = 100;
+        const amplitude = 60;
+        const numPairs = 12;
+        const helixHeight = 160;
+        const angleStep = Math.PI / 6;
+
+        const baseColors = { 'A': '#3B82F6', 'T': '#22C55E', 'G': '#F97316', 'X': '#EF4444' };
+        const pairs = "AT,GX,XG,TA,AT,GX,TA,XG,AT,GX,XG,TA".split(',');
+
+        const elements = [];
+
+        // Create elements once
+        for (let i = 0; i < numPairs; i++) {
+            const y = (centerY - helixHeight / 2) + (i / (numPairs - 1)) * helixHeight;
+            
+            const rung = createSVGElement('line', { y1: y, y2: y, stroke: '#CBD5E1', 'stroke-width': 2 });
+            const p1 = createSVGElement('circle', { cy: y, fill: baseColors[pairs[i][0]] });
+            const p2 = createSVGElement('circle', { cy: y, fill: baseColors[pairs[i][1]] });
+            
+            svg.appendChild(rung);
+            svg.appendChild(p1);
+            svg.appendChild(p2);
+            
+            elements.push({ rung, p1, p2, initialAngle: i * angleStep });
+        }
+
+        let rotation = 0;
+        function animate() {
+            rotation += 0.015;
+            
+            elements.forEach(el => {
+                const currentAngle = el.initialAngle + rotation;
+                const xOffset = amplitude * Math.cos(currentAngle);
+                const z = Math.sin(currentAngle); // -1 (back) to 1 (front)
+
+                el.rung.setAttribute('x1', centerX - xOffset);
+                el.rung.setAttribute('x2', centerX + xOffset);
+
+                el.p1.setAttribute('cx', centerX - xOffset);
+                el.p2.setAttribute('cx', centerX + xOffset);
+
+                // Manage depth with size and opacity
+                const scale1 = 0.6 + 0.4 * -z;
+                const scale2 = 0.6 + 0.4 * z;
+                el.p1.setAttribute('r', 5 * scale1);
+                el.p2.setAttribute('r', 5 * scale2);
+                el.p1.setAttribute('opacity', 0.7 + 0.3 * -z);
+                el.p2.setAttribute('opacity', 0.7 + 0.3 * z);
+
+                // Manage draw order (z-index) by re-appending
+                if (z > 0) { // Right side is in front
+                    svg.appendChild(el.p1);
+                    svg.appendChild(el.p2);
+                } else { // Left side is in front
+                    svg.appendChild(el.p2);
+                    svg.appendChild(el.p1);
+                }
+            });
+
+            activeAnimationId = requestAnimationFrame(animate);
+        }
+        animate();
+    }
+});
+</script>
+
+</body>
+</html>
+
